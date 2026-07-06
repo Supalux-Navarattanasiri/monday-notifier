@@ -1,4 +1,6 @@
 from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+import json
 
 app = FastAPI()
 
@@ -10,9 +12,13 @@ async def home():
 async def monday_webhook(request: Request):
     data = await request.json()
 
-    print("=" * 50)
-    print("Webhook received!")
-    print(data)
-    print("=" * 50)
+    # Monday webhook verification
+    if "challenge" in data:
+        return JSONResponse({"challenge": data["challenge"]})
+
+    print("=" * 60)
+    print("📩 Monday Webhook Received")
+    print(json.dumps(data, indent=2))
+    print("=" * 60)
 
     return {"status": "received"}
